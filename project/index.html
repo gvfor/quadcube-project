@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMS – Creators & Marketers School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap');
+
+        /* ===================== TOKENS ===================== */
+        :root {
+            --purple-dark: #2D1B5E;
+            --purple-mid: #6B3FA0;
+            --purple-main: #7C4FC4;
+            --purple-light: #C8A8F0;
+            --purple-pale: #EFE6FF;
+            --purple-bg: #F5EDFF;
+            --yellow: #FFD233;
+            --yellow-dark: #F0B800;
+            --teal: #2DBFB8;
+            --black: #0D0D0D;
+            --white: #FFFFFF;
+            --gray-light: #F0F0F0;
+            --text-dark: #1A1A2E;
+            --text-mid: #4A4A6A;
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 32px;
+            --radius-xl: 48px;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===================== RESET ===================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: #E8B6FF;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        /* ===================== UTILITY ===================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-pad {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+            padding: 14px 32px;
+            box-shadow: 0 4px 24px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--purple-dark);
+            box-shadow: 0 6px 32px rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-outline-dark {
+            border: 2px solid var(--text-dark);
+            color: var(--text-dark);
+            background: transparent;
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--text-dark);
+            color: var(--white);
+        }
+
+        .btn-filled {
+            background: var(--purple-main);
+            color: var(--white);
+        }
+
+        .btn-filled:hover {
+            background: var(--purple-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-yellow:hover {
+            background: var(--yellow-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===================== NAVBAR ===================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #49215D;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--yellow);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-logo-text {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-head);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 2px solid var(--white);
+            color: var(--white);
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background: var(--white);
+            color: var(--purple-dark);
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .nav-hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--purple-dark);
+            padding: 20px 24px;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 999;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-head);
+            font-size: 16px;
+            color: var(--white);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            background: #8A57A2;
+            min-height: 100vh;
+            padding-top: 70px;
+            position: relative;
+            padding-bottom: 0 !important;
+            margin-bottom: 0 !important;
+            overflow: visible;
+            border: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .hero,
+        .hero * {
+            border-top: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+        }
+
+        .hero-rings {
+            position: absolute;
+            bottom: 0;
+            left: -80px;
+            width: 500px;
+            height: 500px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-rings circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 1.5;
+        }
+
+        .hero-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: calc(100vh - 64px);
+            padding: 60px 40px 40px;
+            max-width: 1320px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            max-width: 760px;
+        }
+
+        .hero-title {
+            font-family: 'Obviously', 'Syne', sans-serif;
+            font-weight: 900;
+            font-size: 76px;
+            line-height: 0.92;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 40px;
+            max-width: 760px;
+            white-space: normal;
+            position: relative;
+            z-index: 2;
+            display: block;
+            color: #F8E6FF;
+            text-shadow: 3px 3px 0 rgba(215, 180, 255, 0.22);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-btn {
+            position: relative;
+            height: 72px;
+            padding: 0 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            isolation: isolate;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-btn-bg {
+            position: absolute;
+            inset: 0;
+            background: #8A57A2;
+            border: 2px solid #F8E6FF;
+            border-radius: 999px;
+            z-index: 1;
+        }
+
+        .hero-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translate(-10px, 10px);
+            background: #F8E6FF;
+            border-radius: 999px;
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-btn-content {
+            position: relative;
+            z-index: 3;
+            color: #F8E6FF !important;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .play-icon {
+            width: 38px;
+            height: 38px;
+            border: 2px solid #F8E6FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: transparent;
+        }
+
+        .play-icon svg {
+            width: 12px;
+            height: 12px;
+            fill: #F8E6FF;
+            margin-left: 2px;
+        }
+
+        .hero-btn:hover {
+            transform: translate(-3px, -3px);
+        }
+
+        .hero-btn:hover::after {
+            transform: translate(-6px, 6px);
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
+            transform: translateX(-55px);
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .hero-oval {
+            width: 430px;
+            height: 650px;
+            background: var(--yellow);
+            border-radius: 260px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+            margin-top: auto;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-oval img {
+            width: 380px;
+            height: 530px;
+            object-fit: contain;
+            object-position: center bottom;
+            border-radius: 161px;
+            transform: translate(8px, 6px);
+        }
+
+        .hero-oval-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-oval-placeholder svg {
+            width: 80px;
+            opacity: 0.3;
+        }
+
+        /* ===================== AMME SECTION ===================== */
+        .amme-section,
+        .amme-section * {
+            border-top: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+        }
+
+        .amme-section {
+            background: #E8B6FF;
+            padding: 80px 40px 80px !important;
+            margin-top: 0 !important;
+            position: relative;
+            z-index: 1;
+            border: none !important;
+            border-top: none !important;
+            border-bottom: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        .amme-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: flex-end;
+        }
+
+        .amme-image-wrap {
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .amme-img {
+            border-radius: 28px;
+            overflow: hidden;
+            height: 520px;
+            width: 100%;
+            background: transparent;
+        }
+
+        .amme-img img {
+            border: none;
+            outline: none;
+            display: block;
+        }
+
+        .amme-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .amme-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+            color: #5F3D71;
+            padding: 10px;
+            animation: spin 12s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        .amme-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 70px;
+            line-height: 54px;
+            color: #5F3D71;
+            letter-spacing: 0%;
+            margin-bottom: 20px;
+        }
+
+        .amme-body {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #5F3D71;
+            font-family: 'DM Sans', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .amme-cta {
+            margin-top: 28px;
+        }
+
+        /* ================= COURSE CTA BUTTON ================= */
+        .course-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 64px;
+            padding: 0 42px;
+            border-radius: 999px;
+            text-decoration: none;
+            isolation: isolate;
+            overflow: visible;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Main Button */
+        .course-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #D9B7F2;
+            border: 2px solid #5F3D71;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        /* Offset Editorial Layer */
+        .course-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translate(-10px, 10px);
+            background: #5F3D71;
+            border-radius: 999px;
+            z-index: 1;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Button Text */
+        .course-btn span {
+            position: relative;
+            z-index: 3;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #5F3D71;
+            letter-spacing: -0.3px;
+        }
+
+        /* Hover */
+        .course-btn:hover {
+            transform: translate(-3px, -3px);
+        }
+
+        .course-btn:hover::after {
+            transform: translate(-6px, 6px);
+        }
+
+        /* ===================== YOU CAN BECOME ===================== */
+        /* ===================== YOU CAN BECOME ===================== */
+        .become-section {
+            background: #F8E6FF;
+            padding: 120px 60px 120px !important;
+            position: relative;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Floating Images */
+        .become-floating {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Heading */
+        .become-heading {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(52px, 8vw, 100px);
+            line-height: 1;
+            white-space: nowrap;
+            color: #5F3D71;
+
+            position: relative;
+            text-align: center;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+
+        /* Lady inside O */
+        .become-o {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 0.75em;
+            height: 0.75em;
+            border-radius: 50%;
+            overflow: hidden;
+            vertical-align: middle;
+            margin: 0 1px;
+            top: -0.05em;
+        }
+
+        .become-o img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .become-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .role-card {
+            border-radius: 32px;
+            padding: 24px 26px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: none;
+            min-height: 100px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .role-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(108, 63, 160, 0.25);
+        }
+
+        .role-card.apply {
+            background: #9A64EB;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            grid-column: span 2;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .role-card.perf {
+            background: var(--purple-pale);
+            color: var(--purple-main);
+            border: 2px solid var(--purple-light);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ===================== RULING THE WORLD ===================== */
+        .ruling-section {
+            background: #FFFFFF !important;
+            padding: 0;
+        }
+
+        .ruling-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 80px 60px;
+        }
+
+        .ruling-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 70px;
+            line-height: 55.3px;
+            letter-spacing: 0;
+            color: #5F3D71 !important;
+            margin-bottom: 24px;
+        }
+
+        .ruling-body {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 22px;
+            letter-spacing: 0;
+            color: #8A57A2 !important;
+            margin-bottom: 12px;
+        }
+
+        .ruling-cta {
+            margin-top: 28px;
+        }
+
+
+
+
+
+        .ruling-image-wrap {
+            position: relative;
+        }
+
+        .ruling-img {
+            border-radius: 28px;
+            overflow: visible;
+            position: relative;
+            aspect-ratio: 4/3;
+            box-shadow:
+                0 0 0 8px #5F3D71,
+                0 0 0 10px #7B4FBE,
+                0 16px 48px rgba(95, 61, 113, 0.35);
+        }
+
+        .ruling-img img {
+            border-radius: 22px;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ruling-badge {
+            display: none;
+            /* overridden by inline style */
+        }
+
+        /* ===================== AMME INCLUDES ===================== */
+        .includes-section {
+            background: #F8E6FF;
+            padding: 80px 40px;
+        }
+
+        .includes-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .includes-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 38px;
+            color: #1A1A2E;
+            margin-bottom: 40px;
+        }
+
+        .includes-title span {
+            color: #8A57A2;
+        }
+
+        .includes-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .include-card {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            align-items: center;
+            min-height: 220px;
+            overflow: visible;
+            border-radius: 0;
+        }
+
+        .include-card.teal-card {
+            background: #2DBFB8;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .include-card.yellow-card {
+            background: #FFD233;
+            border-radius: 0;
+        }
+
+        .include-card.purple-card {
+            background: #8A57A2;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .include-img-wrap {
+            width: 280px;
+            min-width: 280px;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 20px;
+        }
+
+        .include-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .include-body {
+            padding: 32px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .include-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .include-line {
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .include-line:nth-child(1) {
+            width: 60px;
+        }
+
+        .include-line:nth-child(2) {
+            width: 90px;
+        }
+
+        .include-line:nth-child(3) {
+            width: 50px;
+        }
+
+        .include-name {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 0.95;
+            margin-bottom: 14px;
+        }
+
+        .yellow-card .include-name {
+            color: var(--text-dark);
+        }
+
+        .include-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 340px;
+        }
+
+        .yellow-card .include-desc {
+            color: rgba(0, 0, 0, 0.65);
+        }
+
+        .include-tags {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            top: 12px;
+            right: 12px;
+        }
+
+        .tag-pill {
+            background: var(--yellow);
+            color: var(--text-dark);
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .teal-card .tag-pill {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .yellow-card .tag-pill {
+            background: var(--purple-main);
+            color: var(--white);
+        }
+
+        .purple-card .tag-pill {
+            background: var(--yellow);
+            color: var(--text-dark);
+        }
+
+        /* ===================== EXPERTS ===================== */
+        .experts-section {
+            background: #5F3D71;
+            padding: 80px 40px;
+        }
+
+        .experts-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .experts-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 70px;
+            line-height: 55.3px;
+            letter-spacing: 0;
+            color: #F8E6FF;
+            margin-bottom: 48px;
+        }
+
+        .experts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .expert-card {
+            border-radius: 24px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 20px;
+            align-items: start;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .expert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .expert-photo {
+            width: 120px;
+            height: 130px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .expert-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+
+        .expert-name {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            color: #1A1A2E;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .expert-role {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            color: #7B4FBE;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .expert-bio {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: #4A4A6A;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .expert-logos {
+            display: flex;
+            align-items: center;
+            gap: 16px !important;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .expert-at {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .expert-logos img {
+            height: 28px !important;
+            width: auto !important;
+            object-fit: contain !important;
+        }
+
+        .expert-brand {
+            font-family: var(--font-head);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* ===================== VIDEO BANNER ===================== */
+        .video-section {
+            position: relative;
+            height: 560px !important;
+            overflow: hidden;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+        }
+
+        .video-bg-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #3a1f6e 100%);
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 48px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            z-index: 2;
+        }
+
+        .video-play {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: transparent;
+            border: 3px solid rgba(248, 230, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .video-play:hover {
+            background: rgba(248, 230, 255, 0.15);
+            transform: scale(1.08);
+        }
+
+        .video-play svg {
+            width: 22px;
+            height: 22px;
+            fill: #F8E6FF;
+            margin-left: 4px;
+        }
+
+        .video-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(28px, 4vw, 48px);
+            color: #F8E6FF;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .yt-badge {
+            display: none;
+            /* replaced by inline style */
+        }
+
+        /* ===================== TICKER ===================== */
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-section {
+            padding: 0;
+            overflow: hidden;
+            background: #000000;
+        }
+
+        /* ===================== WORKS ===================== */
+        .works-section {
+            background: #000000 !important;
+            padding: 80px 60px;
+            border: none !important;
+            margin-top: 0 !important;
+        }
+
+        .works-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .works-title {
+            color: #FFFFFF !important;
+            font-family: 'Bricolage Grotesque', sans-serif !important;
+            font-weight: 800 !important;
+            font-size: 42px !important;
+            line-height: 1.1 !important;
+            margin-bottom: 40px !important;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .work-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--gray-light);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .work-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .work-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===================== QUOTE SECTION ===================== */
+        .quote-section {
+            background: #000000;
+            padding: 120px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Remove or transparent separators to blend with black */
+        .quote-section::before,
+        .quote-section::after {
+            display: none;
+        }
+
+        .quote-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .quote-mark {
+            font-family: 'Syne', sans-serif;
+            font-size: 140px;
+            color: #8A57A2;
+            opacity: 0.15;
+            line-height: 0.1;
+            margin-bottom: -40px;
+            margin-left: -20px;
+        }
+
+        .quote-big {
+            font-family: 'Bricolage Grotesque', sans-serif !important;
+            font-weight: 800 !important;
+            font-size: 73px !important;
+            line-height: 1.1 !important;
+            /* Improved spacing */
+            letter-spacing: -0.02em !important;
+            max-width: 650px;
+            background: linear-gradient(135deg, #E9D5FF 0%, #A855F7 50%, #6B21A8 100%);
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+
+        .quote-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quote-right-img {
+            border-radius: 60px 20px 80px 30px;
+            overflow: hidden;
+            aspect-ratio: 1.1;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 50px rgba(138, 87, 162, 0.25);
+        }
+
+        .quote-right-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Abstract shapes - subtle blur/glow */
+        .quote-shape-yellow {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 130px;
+            height: 130px;
+            background: #FFD233;
+            border-radius: 40px;
+            transform: rotate(15deg);
+            z-index: 1;
+            filter: blur(15px) opacity(0.6);
+        }
+
+        .quote-shape-purple {
+            position: absolute;
+            bottom: -20px;
+            left: -10px;
+            width: 170px;
+            height: 90px;
+            background: #8A57A2;
+            border-radius: 50px;
+            transform: rotate(-10deg);
+            z-index: 1;
+            filter: blur(20px) opacity(0.7);
+        }
+
+        .testimonials-track-wrap {
+            margin: 0 -40px;
+            padding: 0 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 24px;
+            padding: 20px 0 40px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            cursor: grab;
+            scroll-behavior: smooth;
+        }
+
+        .testimonials-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonials-track:active {
+            cursor: grabbing;
+        }
+
+        .testi-card {
+            flex: 0 0 340px;
+            scroll-snap-align: center;
+            background: #F9F9F9;
+            /* Off-white */
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .testi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .testi-quote-icon {
+            position: absolute;
+            top: -15px;
+            left: 32px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .testi-q-purple {
+            background: #8A57A2;
+            color: #FFF;
+        }
+
+        .testi-q-yellow {
+            background: #FFD233;
+            color: #1A1A2E;
+        }
+
+        .testi-q-teal {
+            background: #20C997;
+            color: #FFF;
+        }
+
+        .testi-stars {
+            display: flex;
+            gap: 4px;
+            margin: 10px 0 16px;
+        }
+
+        .testi-stars span {
+            color: #FFD233;
+            font-size: 18px;
+        }
+
+        .testi-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4A4A6A;
+            font-weight: 500;
+            margin-bottom: 24px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #EEE;
+            overflow: hidden;
+        }
+
+        .testi-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testi-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1A1A2E;
+        }
+
+        .testi-role {
+            font-size: 13px;
+            color: #8A57A2;
+            font-weight: 600;
+        }
+
+        .testi-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .testi-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #DDD;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testi-dot.active {
+            width: 30px;
+            border-radius: 10px;
+            background: #8A57A2;
+        }
+
+        /* ===================== BLOG ===================== */
+        .blog-section {
+            background: #FDF7FF;
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        /* Wave transition from black section above */
+        .blog-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: #000000;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            z-index: 1;
+        }
+
+        .blog-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .blog-title {
+            font-family: 'Bricolage Grotesque', sans-serif !important;
+            font-weight: 800 !important;
+            font-size: 72px !important;
+            line-height: 54px !important;
+            color: #8A57A2 !important;
+            margin-bottom: 60px;
+            letter-spacing: 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .blog-card {
+            background: #FFFFFF;
+            border-radius: 40px;
+            overflow: hidden;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(138, 87, 162, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(138, 87, 162, 0.15);
+        }
+
+        .blog-card-img {
+            aspect-ratio: 1.1;
+            overflow: hidden;
+            background: #F5F5F5;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .blog-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .blog-card:hover .blog-card-img img {
+            transform: scale(1.1);
+        }
+
+        .blog-card-body {
+            padding: 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-title {
+            font-family: 'Bricolage Grotesque', sans-serif !important;
+            font-weight: 800 !important;
+            font-size: 32px !important;
+            color: #8A57A2 !important;
+            line-height: 29px !important;
+            margin-bottom: 20px;
+            text-transform: uppercase !important;
+            letter-spacing: 0 !important;
+            display: block !important;
+            overflow: visible !important;
+            -webkit-line-clamp: unset !important;
+            line-clamp: unset !important;
+        }
+
+        .blog-card-date {
+            font-size: 14px;
+            color: rgba(138, 87, 162, 0.6);
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        /* ===================== CONTACT / FOOTER TOP ===================== */
+        .contact-section {
+            background: #FFFFFF;
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .contact-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #9B67B3;
+            border-radius: 40px;
+            display: grid;
+            grid-template-columns: 340px 1fr 300px;
+            padding: 50px;
+            gap: 30px;
+            align-items: stretch;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(155, 103, 179, 0.2);
+        }
+
+        /* Decorative circle */
+        .contact-inner::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .contact-logo-box {
+            background: #5F3D71;
+            border-radius: 40px;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            z-index: 1;
+        }
+
+        .contact-logo-img {
+            width: 200px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+
+        .contact-logo-text {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            color: #FFFFFF;
+            text-align: left;
+            line-height: 1;
+            width: 100%;
+        }
+
+        .contact-form-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 1;
+            justify-content: center;
+        }
+
+        .contact-input {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 999px;
+            padding: 18px 28px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: #1A1A2E;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .contact-input::placeholder {
+            color: #5F3D71;
+            opacity: 0.4;
+        }
+
+        .contact-input:focus {
+            background: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-submit {
+            background: #FFD437;
+            color: #5F3D71;
+            border-radius: 999px;
+            padding: 20px 32px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .contact-submit:hover {
+            background: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-links-box {
+            background: #E9D5FF;
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Copyright text on side */
+        .contact-links-box::after {
+            content: "© 2025CMS";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 11px;
+            color: rgba(95, 61, 113, 0.4);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-links-title {
+            background: #8A57A2;
+            color: #FFFFFF;
+            padding: 10px 24px;
+            border-radius: 999px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 40px;
+            width: fit-content;
+        }
+
+        .contact-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 10px;
+            margin-top: auto;
+        }
+
+        .contact-link {
+            color: #5F3D71;
+            text-decoration: none;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #FFFFFF;
+        }
+
+        .social-row {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .social-card {
+            background: #F8E6FF;
+            border-radius: 30px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            background: #FFFFFF;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(155, 103, 179, 0.15);
+        }
+
+        .social-card svg {
+            width: 48px;
+            height: 48px;
+            fill: #5F3D71;
+        }
+
+        /* ===================== FOOTER ===================== */
+        .footer {
+            background: #9B67B3;
+            padding: 80px 40px;
+            color: #FFFFFF;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .footer-address {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .footer-col-title {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #E9D5FF;
+            margin-bottom: 30px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .footer-col-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-col-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-col-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===================== ANIMATIONS ===================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .fade-up-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .fade-up-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 60px 24px 40px;
+            }
+
+            .hero-image-wrap {
+                justify-content: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .amme-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .ruling-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .experts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .social-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .include-card {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .include-img-wrap {
+                width: 100%;
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .hero-inner {
+                padding: 48px 20px 32px;
+            }
+
+            .hero-title {
+                font-size: clamp(44px, 12vw, 72px);
+            }
+
+            .amme-section,
+            .includes-section,
+            .experts-section,
+            .works-section,
+            .ruling-section,
+            .quote-section,
+            .blog-section,
+            .contact-section {
+                padding: 60px 20px;
+            }
+
+            .become-section {
+                padding: 60px 20px;
+            }
+
+            .become-heading {
+                white-space: normal;
+                font-size: clamp(40px, 10vw, 64px);
+            }
+
+            .become-grid {
+                grid-template-columns: 1fr 1fr;
+                max-width: 100%;
+            }
+
+            .quote-hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-right {
+                display: none;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            footer {
+                padding: 40px 20px 24px;
+            }
+
+            .social-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testi-card {
+                flex: 0 0 240px;
+            }
+
+            .hero-oval {
+                width: 280px;
+                height: 380px;
+            }
+
+            /* Mobile Fixes */
+            .become-section img[src*="Subtract"] {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .become-section img[src*="camera"],
+            .become-section img[src*="laptop"],
+            .become-section img[src*="clipboard"],
+            .become-section img[src*="ladyinsidethetext"] {
+                display: none;
+            }
+
+            .amme-title,
+            .experts-title,
+            .ruling-title,
+            .blog-title {
+                font-size: 36px !important;
+                line-height: 1.2 !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .become-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-card.apply {
+                grid-column: span 1;
+            }
+
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">
+            <img src="images/logo.png?v=2" alt="CMS Logo" style="height:44px;width:auto;object-fit:contain;" />
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#blog">Blog</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Contact</a>
+        <div class="nav-hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#works">Works</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <!-- Constrained layered editorial rings (Lower-left quadrant only) -->
+        <svg style="position:absolute; bottom:-450px; left:-400px; width:1000px; height:1000px;
+                    transform:rotate(15deg); transform-origin:center;
+                    opacity:1; z-index:0; pointer-events:none;" viewBox="0 0 1000 1000" fill="none">
+            <defs>
+                <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#F8E6FF" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#8A57A2" stop-opacity="0" />
+                </linearGradient>
+                <filter id="softGlow">
+                    <feGaussianBlur stdDeviation="2" result="blur" />
+                </filter>
+            </defs>
+            <circle cx="500" cy="500" r="150" stroke="url(#ringGrad1)" stroke-width="3" opacity="0.6"
+                filter="url(#softGlow)" />
+            <circle cx="500" cy="500" r="210" stroke="url(#ringGrad2)" stroke-width="2.5" opacity="0.5" />
+            <circle cx="500" cy="500" r="270" stroke="url(#ringGrad1)" stroke-width="4" opacity="0.45"
+                filter="url(#softGlow)" />
+            <circle cx="500" cy="500" r="330" stroke="url(#ringGrad2)" stroke-width="2" opacity="0.4" />
+            <circle cx="500" cy="500" r="390" stroke="url(#ringGrad1)" stroke-width="5" opacity="0.35" />
+            <circle cx="500" cy="500" r="450" stroke="url(#ringGrad2)" stroke-width="2.5" opacity="0.3" />
+            <circle cx="500" cy="500" r="510" stroke="url(#ringGrad1)" stroke-width="6" opacity="0.25" />
+            <circle cx="500" cy="500" r="570" stroke="url(#ringGrad2)" stroke-width="3" opacity="0.2" />
+        </svg>
+        <div class="hero-inner">
+            <div class="hero-content fade-up">
+                <h1 class="hero-title">CMS: THE<br />FUTURE OF<br />CREATIVE<br />EDUCATION.</h1>
+                <div class="hero-actions">
+                    <a href="#contact" class="hero-btn">
+                        <span class="hero-btn-bg"></span>
+                        <span class="hero-btn-content">Apply now</span>
+                    </a>
+                    <a href="#video" class="hero-btn">
+                        <span class="hero-btn-bg"></span>
+                        <span class="hero-btn-content">
+                            <span class="play-icon">
+                                <svg viewBox="0 0 10 12">
+                                    <polygon points="0,0 10,6 0,12" />
+                                </svg>
+                            </span>
+                            Watch our stories
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-wrap fade-up fade-up-delay-2">
+                <div class="hero-oval">
+                    <img src="images/hero1.png" alt="Hero"
+                        style="width:100%;height:100%;object-fit:cover;object-position:center center;" />
+                </div>
+            </div>
+        </div>
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+            style="position:absolute;bottom:-1px;left:0;width:100%;display:block;margin:0;padding:0;line-height:0;border:none;outline:none;">
+            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#E8B6FF" stroke="none" />
+        </svg>
+    </section>
+    <section class="amme-section" id="about">
+        <div class="amme-inner">
+            <div class="amme-image-wrap fade-up">
+                <div class="amme-img">
+                    <img src="images/group1.jpg" alt="AMME Students"
+                        style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:28px;border:none;" />
+                </div>
+                <div style="position:absolute; bottom:-20px; left:-20px; width:100px; height:100px; z-index:10;">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <defs>
+                            <path id="circle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                        </defs>
+                        <circle cx="50" cy="50" r="46" fill="white" />
+                        <text font-size="9.5" font-weight="700" fill="#5F3D71" font-family="DM Sans">
+                            <textPath href="#circle">
+                                creators · marketers · creators · marketers ·
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+            </div>
+            <div class="amme-content fade-up fade-up-delay-1">
+                <h2 class="amme-title">ADVANCED MARKETING MANAGER & ENTREPRENEURSHIP (AMME)</h2>
+                <p class="amme-body">Hands-on program that trains you to turn strong ideas into real execution using
+                    Creativity, Data, and AI. Designed for future-ready marketers, brand builders, and startup founders,
+                    AMME is all about learning by doing.</p>
+                <p class="amme-body">A hands-on program that trains you from building big ideas to executing them
+                    effectively. Using real-world tools, backed by bold thinking, you'll work with Creativity, Data, and
+                    AI to build marketing that delivers. Designed for future marketing leaders, brand builders, and
+                    founders.</p>
+                <div class="amme-cta">
+                    <a href="#courses" class="course-btn">
+                        <span>Get to know more</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== YOU CAN BECOME ===== -->
+    <section class="become-section" id="courses">
+        <!-- Floating Images -->
+        <img src="images/clipboard.png"
+            style="position:absolute; top:8%; right:12%; width:6vw; min-width:60px; max-width:80px; transform:rotate(18deg); z-index:3; pointer-events:none;" />
+
+        <img src="images/camera.png"
+            style="position:absolute; top:20%; left:15%; width:12vw; min-width:120px; max-width:200px; transform:rotate(-12deg); z-index:3; pointer-events:none;" />
+
+        <img src="images/laptop.png"
+            style="position:absolute; top:18%; left:41%; width:9vw; min-width:90px; max-width:110px; transform:rotate(-16deg); z-index:3; pointer-events:none;" />
+
+        <!-- Heading -->
+        <img src="images/Subtract.svg" alt="You can become" style="width:100%; max-width:1100px; height:auto; display:block; 
+                    margin:0 auto; position:relative; z-index:1;" />
+
+        <img src="images/ladyinsidethetext.png" style="position:absolute; 
+                    top:20%; 
+                    left:68%; 
+                    width:70px; 
+                    height:70px;
+                    border-radius:50%; 
+                    object-fit:cover;
+                    z-index:4; 
+                    pointer-events:none;" />
+
+        <div class="become-grid fade-up fade-up-delay-1" style="position:relative; z-index:10; margin-top:80px;">
+            <div class="role-card" style="background:#5F3D71;color:#ffffff;">Marketing<br />Manager</div>
+            <div class="role-card" style="background:#E8B6FF;color:#5F3D71;">Startup<br />Founder</div>
+            <div class="role-card" style="background:#A96DD9;color:#ffffff;">Creative<br />Consultant</div>
+            <div class="role-card" style="background:#B475D2;color:#ffffff;">E-Com<br />Specialist</div>
+            <div class="role-card" style="background:#D8BBFF;color:#5F3D71;">E-Com<br />Specialist</div>
+            <div class="role-card" style="background:#8A57A2;color:#ffffff;">Brand<br />Strategist</div>
+            <div class="role-card" style="background:#F3C4FB;color:#5F3D71;">Performance Lead</div>
+            <div class="role-card apply"
+                onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Apply now</div>
+        </div>
+    </section>
+
+    <!-- ===== RULING THE WORLD ===== -->
+    <section class="ruling-section">
+        <div class="ruling-inner">
+            <div class="ruling-content fade-up">
+                <h2 class="ruling-title">Creators &<br />Marketers Are<br />Ruling The World</h2>
+                <p class="ruling-body">Creators & Marketers School (CMS) is a new-age creative business school for the
+                    digital-first world. Whether you're planning to become a brand strategist, marketing leader, content
+                    creator, consultant, or launch your venture, this is where your creative career takes off.</p>
+                <p class="ruling-body">At CMS, you'll gain the creative mindset and strategic skills needed to thrive in
+                    today's fast-changing marketing and business landscape.</p>
+                <div class="ruling-cta">
+                    <a href="#about" class="course-btn">
+                        <span>Get to know more</span>
+                    </a>
+                </div>
+            </div>
+            <div class="ruling-image-wrap fade-up fade-up-delay-1">
+                <div class="ruling-img">
+                    <img src="images/building1.png" alt="CMS Building"
+                        style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; filter:grayscale(100%)" />
+                </div>
+                <div
+                    style="position:absolute; top:-28px; left:-28px; z-index:20; display:flex; align-items:center; gap:6px;">
+                    <!-- Teal starburst using uploaded Vector.png -->
+                    <img src="images/Vector.png" style="width:36px; height:36px; object-fit:contain;" />
+                    <!-- Purple oval blob using uploaded Vector__1_.png as background -->
+                    <div
+                        style="position:relative; background-image: url('images/Vector__1_.png'); background-size: cover; background-position: center; width: 90px; height: 70px; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg);">
+                        <span
+                            style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; color: white; line-height: 1.2; text-align: center; position: relative; z-index: 2;">join<br />CMS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+    </section>
+
+    <!-- ===== AMME INCLUDES ===== -->
+    <section class="includes-section" id="amme">
+        <div class="includes-inner">
+            <h2 class="includes-title fade-up"><span>AMME</span> Includes :</h2>
+            <div class="includes-cards">
+                <!-- Content Creation -->
+                <div class="include-card teal-card fade-up">
+                    <div class="include-img-wrap">
+                        <img src="images/amme1.png" alt="Content Creation" />
+                        <div class="include-tags"
+                            style="position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                            <span
+                                style="background: #FFD233; color: #1A1A2E; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(5deg);">offline</span>
+                            <span
+                                style="background: #FF8C42; color: white; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(-5deg);">Class</span>
+                            <span
+                                style="background: #FFD233; color: #1A1A2E; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(2deg); position:absolute; bottom:-120px; left:-180px;">content</span>
+                        </div>
+                    </div>
+                    <div class="include-body">
+                        <div class="include-name" style="color:#FFFFFF;">Content<br />Creation</div>
+                        <p class="include-desc" style="color:rgba(255,255,255,0.9); font-size: 14px; line-height: 1.5;">
+                            Get hands-on, connect with mentors, and work on real projects that make
+                            noise. Whether you're into content creation, branding, digital marketing, or design — this
+                            is your space to explore, experiment, and elevate your craft.</p>
+                    </div>
+                </div>
+                <!-- Art Direction -->
+                <div class="include-card yellow-card fade-up">
+                    <div class="include-img-wrap">
+                        <img src="images/amme2.png" alt="Art Direction" />
+                        <div class="include-tags"
+                            style="position:absolute; top:10px; left:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                            <div style="display:flex; gap:4px;">
+                                <span
+                                    style="background: #5F3D71; color: white; border-radius: 8px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(-8deg);">Join</span>
+                                <span
+                                    style="background: #5F3D71; color: white; border-radius: 8px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(5deg);">CMS</span>
+                            </div>
+                            <span
+                                style="background: #FFD233; color: #1A1A2E; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(10deg); border: 2px solid #5F3D71; margin-top: 100px; margin-left: 150px;">#
+                                creative</span>
+                        </div>
+                    </div>
+                    <div class="include-body">
+                        <div class="include-name" style="color:#1A1A2E;">Art<br />Direction</div>
+                        <p class="include-desc" style="color:rgba(26,26,46,0.8); font-size: 14px; line-height: 1.5;">Get
+                            hands-on, connect with mentors, and work on real projects that make
+                            noise. Whether you're into content creation, branding, digital marketing, or design — this
+                            is your space to explore, experiment, and elevate your craft.</p>
+                    </div>
+                </div>
+                <!-- Digital Marketing -->
+                <div class="include-card purple-card fade-up">
+                    <div class="include-img-wrap">
+                        <img src="images/amme3.png" alt="Digital Marketing" />
+                        <div class="include-tags"
+                            style="position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                            <span
+                                style="background: #FFD233; color: #1A1A2E; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(-5deg);">Expertise</span>
+                            <span
+                                style="background: #FFD233; color: #1A1A2E; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; transform: rotate(5deg); margin-top: 100px; margin-right: 180px;">Connect
+                                Create</span>
+                        </div>
+                    </div>
+                    <div class="include-body">
+                        <div class="include-name" style="color:#FFFFFF;">Digital<br />Marketing</div>
+                        <p class="include-desc" style="color:rgba(255,255,255,0.9); font-size: 14px; line-height: 1.5;">
+                            Get hands-on, connect with mentors, and work on real projects that make
+                            noise. Whether you're into content creation, branding, digital marketing, or design — this
+                            is your space to explore, experiment, and elevate your craft.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INDUSTRY EXPERTS ===== -->
+    <section class="experts-section" id="team">
+        <div class="experts-inner">
+            <h2 class="experts-title fade-up">Guided by<br />Industry Experts</h2>
+            <div class="experts-grid">
+                <!-- Expert 1 -->
+                <div class="expert-card fade-up" style="background:#FFF7D7;">
+                    <div class="expert-photo">
+                        <img src="images/jinu.png" alt="Jinu Ben" />
+                    </div>
+                    <div class="expert-info">
+                        <div class="expert-name">JINU BEN</div>
+                        <div class="expert-role">Seasoned Media Specialist<br />Content Creator</div>
+                        <p class="expert-bio">Jinu Ben, a seasoned media professional, brings rich experience as an
+                            assistant director, radio jockey, sound engineer, and executive producer. Now a Strategic
+                            Partner Manager at Facebook, he mentors CMS students in creative strategy, storytelling, and
+                            social media marketing.</p>
+                        <div class="expert-logos">
+                            <span class="expert-at">Formerly at</span>
+                            <img src="images/meta.png" alt="Meta" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Expert 2 -->
+                <div class="expert-card fade-up fade-up-delay-1" style="background:#F8E6FF;">
+                    <div class="expert-photo">
+                        <img src="images/swamy.png" alt="Brand Swamy" />
+                    </div>
+                    <div class="expert-info">
+                        <div class="expert-name">BRAND SWAMY</div>
+                        <div class="expert-role">Brand Strategist<br />Story Teller</div>
+                        <p class="expert-bio">With 15+ years in branding and communication, Brand Swamy is a seasoned
+                            strategist and founder of MONASTERY OF LOVE. He champions purpose-driven branding and
+                            authentic storytelling. At CMS, he mentors students in brand strategy, creative direction,
+                            and integrated marketing.</p>
+                        <div class="expert-logos">
+                            <span class="expert-at">Formerly at</span>
+                            <img src="images/samsung.png" alt="Samsung" />
+                            <img src="images/gpay.png" alt="Gpay" />
+                            <img src="images/paytm.png" alt="Paytm" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Expert 3 -->
+                <div class="expert-card fade-up fade-up-delay-1" style="background:#F2FFFF;">
+                    <div class="expert-photo">
+                        <img src="images/nidasha.png" alt="Nidasha Aslam" />
+                    </div>
+                    <div class="expert-info">
+                        <div class="expert-name">NIDASHA ASLAM</div>
+                        <div class="expert-role">Content Strategist<br />Entrepreneur<br />Digital Marketing Specialist
+                        </div>
+                        <p class="expert-bio">Nidasha Aslam, CTO of Quadcubes and co-founder of CDA Academy, is a
+                            content strategist and digital media expert. At CMS, she mentors students in content
+                            strategy, digital marketing, and storytelling, drawing from her rich industry experience.
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px;">
+                            <img src="images/iim.png"
+                                style="height:40px !important; width:auto !important; object-fit:contain !important;"
+                                alt="IIM" />
+                            <span style="font-size: 11px; font-weight: 700; color: #4A4A6A;">Certified Women
+                                Entrepreneur</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Expert 4 -->
+                <div class="expert-card fade-up fade-up-delay-2" style="background:#FFFFFF;">
+                    <div class="expert-photo">
+                        <img src="images/hudaif.png" alt="Hudaif KV" />
+                    </div>
+                    <div class="expert-info">
+                        <div class="expert-name">HUDAIF KV</div>
+                        <div class="expert-role">Brand Consultant<br />Entrepreneur<br />Digital Marketing Specialist
+                        </div>
+                        <p class="expert-bio">Hudaif KV, founder of CDA Academy and co-founder of Quadcubes, is a
+                            seasoned brand consultant and digital strategist. With 10+ years of experience, he mentors
+                            CMS students in SEO, social media, content strategy, and performance marketing through a
+                            hands-on, agency-based approach.</p>
+                        <div class="expert-logos">
+                            <span class="expert-at">Formerly at</span>
+                            <img src="images/snipex.png" alt="Snipex" />
+                            <img src="images/abc.png" alt="ABC" />
+                            <img src="images/vismaya.png" alt="Vismaya" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO BANNER ===== -->
+    <section class="video-section" id="video">
+        <img src="images/building2.png" alt="CMS Building"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center 60% !important; display:block;" />
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.35); z-index:1;"></div>
+
+        <div class="video-overlay">
+            <div class="video-play">
+                <svg viewBox="0 0 12 14">
+                    <polygon points="0,0 12,7 0,14" />
+                </svg>
+            </div>
+            <div class="video-label">WATCH CMS STORIES</div>
+        </div>
+
+        <div class="yt-badge"
+            style="position:absolute; top:20px; right:20px; z-index:3; display:flex; flex-direction:column; align-items:center; gap:4px;">
+            <svg width="40" height="28" viewBox="0 0 40 28" fill="none">
+                <rect width="40" height="28" rx="6" fill="#FF0000" />
+                <polygon points="16,8 16,20 28,14" fill="white" />
+            </svg>
+            <span
+                style="color:#F8E6FF; font-size:11px; font-weight:700; font-family:'DM Sans',sans-serif;">YouTube</span>
+        </div>
+    </section>
+
+    <!-- ===== TICKER ===== -->
+    <div class="ticker-section"
+        style="background: #000000; padding: 50px 0 70px 0; overflow: hidden; position: relative;">
+
+        <!-- Strip 1 — rotated left, color #8A57A2 (dark purple) -->
+        <div
+            style="background: #8A57A2; padding: 16px 0; transform: rotate(-4deg) scaleX(1.2); margin: 0 -80px; overflow: hidden; position: relative; z-index: 2;">
+            <div style="display:flex; animation: ticker 20s linear infinite; white-space:nowrap; width:max-content;">
+                <span
+                    style="display:inline-flex;align-items:center;gap:20px;padding:0 24px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#F8E6FF;letter-spacing:2px;text-transform:uppercase;">
+                    ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp;
+                </span>
+                <span
+                    style="display:inline-flex;align-items:center;gap:20px;padding:0 24px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#F8E6FF;letter-spacing:2px;text-transform:uppercase;">
+                    ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp;
+                </span>
+            </div>
+        </div>
+
+        <!-- Strip 2 — rotated right, color #F8E6FF (light purple) -->
+        <div
+            style="background: #F8E6FF; padding: 16px 0; transform: rotate(4deg) scaleX(1.2); margin: -10px -80px 0 -80px; overflow: hidden; position: relative; z-index: 1;">
+            <div
+                style="display:flex; animation: ticker 25s linear infinite reverse; white-space:nowrap; width:max-content;">
+                <span
+                    style="display:inline-flex;align-items:center;gap:20px;padding:0 24px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#8A57A2;letter-spacing:2px;text-transform:uppercase;">
+                    ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp;
+                </span>
+                <span
+                    style="display:inline-flex;align-items:center;gap:20px;padding:0 24px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#8A57A2;letter-spacing:2px;text-transform:uppercase;">
+                    ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE
+                    &nbsp;•&nbsp; CMS &nbsp;•&nbsp; ✦ EXCLUSIVE &nbsp;•&nbsp; CMS &nbsp;•&nbsp;
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- duplicate for seamless loop -->
+
+
+
+
+
+
+
+
+
+    <!-- ===== WORKS ===== -->
+    <section class="works-section" id="works">
+        <div class="works-inner">
+            <h2 class="works-title fade-up">Worth-Sharing Works By<br />Cms Learners</h2>
+            <div class="works-grid"
+                style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto;">
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work1.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work2.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work3.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work4.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work5.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+                <div
+                    style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
+                    <img src="images/work6.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUOTE + TESTIMONIALS ===== -->
+    <section class="quote-section">
+        <div class="quote-inner">
+            <div class="quote-hero-grid">
+                <div class="fade-up">
+                    <div class="quote-mark">"</div>
+                    <h2 class="quote-big">Great ideas are nothing without execution — that’s where we come in</h2>
+                </div>
+                <div class="quote-right fade-up fade-up-delay-1">
+                    <div class="quote-shape-yellow"></div>
+                    <div class="quote-shape-purple"></div>
+                    <div class="quote-right-img" style="background:#222;">
+                        <img src="images/group.png" alt="CMS Team"
+                            style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    </div>
+                </div>
+            </div>
+            <div class="testimonials-track-wrap fade-up">
+                <div class="testimonials-track" id="testiTrack">
+                    <div class="testi-card">
+                        <div class="testi-quote-icon testi-q-purple">"</div>
+                        <div class="testi-stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="testi-text">On the other hand, we denounce with righteous indignation and dislike men
+                            who are so beguiled and.</p>
+                        <div class="testi-author"
+                            style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
+                            <div class="testi-avatar"
+                                style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
+                                <img src="images/Avathar.png" alt="Avatar"
+                                    style="width:100%; height:100%; object-fit:cover; display:block;" />
+                            </div>
+                            <div class="testi-author-info">
+                                <div class="testi-name"
+                                    style="font-weight:800; font-size:15px; color:#1A1A2E; line-height:1.2;">Serhiy
+                                    Hipskyy</div>
+                                <div class="testi-role" style="font-size:13px; color:#8A57A2; font-weight:600;">Content
+                                    creator</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-quote-icon testi-q-yellow">"</div>
+                        <div class="testi-stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="testi-text">On the other hand, we denounce with righteous indignation and dislike men
+                            who are so beguiled and.</p>
+                        <div class="testi-author"
+                            style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
+                            <div class="testi-avatar"
+                                style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
+                                <img src="images/Avathar.png" alt="Avatar"
+                                    style="width:100%; height:100%; object-fit:cover; display:block;" />
+                            </div>
+                            <div class="testi-author-info">
+                                <div class="testi-name"
+                                    style="font-weight:800; font-size:15px; color:#1A1A2E; line-height:1.2;">Serhiy
+                                    Hipskyy</div>
+                                <div class="testi-role" style="font-size:13px; color:#8A57A2; font-weight:600;">Content
+                                    creator</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-quote-icon testi-q-teal">"</div>
+                        <div class="testi-stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="testi-text">On the other hand, we denounce with righteous indignation and dislike men
+                            who are so beguiled and.</p>
+                        <div class="testi-author"
+                            style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
+                            <div class="testi-avatar"
+                                style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
+                                <img src="images/Avathar.png" alt="Avatar"
+                                    style="width:100%; height:100%; object-fit:cover; display:block;" />
+                            </div>
+                            <div class="testi-author-info">
+                                <div class="testi-name"
+                                    style="font-weight:800; font-size:15px; color:#1A1A2E; line-height:1.2;">Serhiy
+                                    Hipskyy</div>
+                                <div class="testi-role" style="font-size:13px; color:#8A57A2; font-weight:600;">Content
+                                    creator</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-quote-icon testi-q-purple">"</div>
+                        <div class="testi-stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="testi-text">On the other hand, we denounce with righteous indignation and dislike men
+                            who are so beguiled and.</p>
+                        <div class="testi-author"
+                            style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
+                            <div class="testi-avatar"
+                                style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
+                                <img src="images/Avathar.png" alt="Avatar"
+                                    style="width:100%; height:100%; object-fit:cover; display:block;" />
+                            </div>
+                            <div class="testi-author-info">
+                                <div class="testi-name"
+                                    style="font-weight:800; font-size:15px; color:#1A1A2E; line-height:1.2;">Serhiy
+                                    Hipskyy</div>
+                                <div class="testi-role" style="font-size:13px; color:#8A57A2; font-weight:600;">Content
+                                    creator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-dots">
+                    <div class="testi-dot active"></div>
+                    <div class="testi-dot"></div>
+                    <div class="testi-dot"></div>
+                    <div class="testi-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== BLOG ===== -->
+    <section class="blog-section" id="blog">
+        <div class="blog-inner">
+            <h2 class="blog-title fade-up">The CMS Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-card fade-up">
+                    <div class="blog-card-img">
+                        <img src="images/cms1.png" alt="Blog Post">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
+                        </div>
+                        <div class="blog-card-date">April 17, 2025</div>
+                    </div>
+                </div>
+                <div class="blog-card fade-up fade-up-delay-1">
+                    <div class="blog-card-img">
+                        <img src="images/cms2.png" alt="Blog Post">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
+                        </div>
+                        <div class="blog-card-date">April 17, 2025</div>
+                    </div>
+                </div>
+                <div class="blog-card fade-up fade-up-delay-2">
+                    <div class="blog-card-img">
+                        <img src="images/cms3.png" alt="Blog Post">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
+                        </div>
+                        <div class="blog-card-date">April 17, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section" id="contact">
+        <div class="contact-inner fade-up">
+            <div class="contact-logo-box">
+                <img src="images/logo2.png" alt="CMS Logo" class="contact-logo-img">
+            </div>
+            <div class="contact-form-box">
+                <input class="contact-input" type="text" placeholder="Enter your name" />
+                <input class="contact-input" type="tel" placeholder="Enter your phone number" />
+                <input class="contact-input" type="email" placeholder="Enter your mail ID" />
+                <input class="contact-input" type="text" placeholder="Course name" />
+                <button class="contact-submit">Submit your query</button>
+            </div>
+            <div class="contact-links-box">
+                <div class="contact-links-title">Quick links</div>
+                <div class="contact-links-grid">
+                    <a href="#" class="contact-link">Home</a>
+                    <a href="#blog" class="contact-link">Blog</a>
+                    <a href="#about" class="contact-link">About</a>
+                    <a href="#works" class="contact-link">Works</a>
+                    <a href="#courses" class="contact-link">Courses</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-row fade-up">
+            <div class="social-card">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+            </div>
+            <div class="social-card">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+            </div>
+            <div class="social-card">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+            </div>
+            <div class="social-card">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <p class="footer-address">
+                        YMCA Cross Rd, Kozhikode,<br />Kerala 673001<br /><br />
+                        mail@quadcubes.com<br />
+                        +91 90480 22885
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-col-title">The CMS story</div>
+                    <div class="footer-col-links">
+                        <a href="#">About CMS</a>
+                        <a href="#">Students work</a>
+                        <a href="#">Our team</a>
+                        <a href="#">FAQs</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">Our course</div>
+                    <div class="footer-col-links">
+                        <a href="#">Content creation</a>
+                        <a href="#">Art direction</a>
+                        <a href="#">Digital marketing</a>
+                        <a href="#">Traditional marketing</a>
+                        <a href="#">SEO</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-col-title">Social media platforms</div>
+                    <div class="footer-col-links">
+                        <a href="#">Linked in</a>
+                        <a href="#">Youtube</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Email</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Testimonial Dots & Interactions
+        const track = document.getElementById('testiTrack');
+        const dots = document.querySelectorAll('.testi-dot');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        if (track) {
+            // Drag to scroll
+            track.addEventListener('mousedown', (e) => {
+                isDown = true;
+                track.style.cursor = 'grabbing';
+                startX = e.pageX - track.offsetLeft;
+                scrollLeft = track.scrollLeft;
+            });
+            track.addEventListener('mouseleave', () => {
+                isDown = false;
+                track.style.cursor = 'grab';
+            });
+            track.addEventListener('mouseup', () => {
+                isDown = false;
+                track.style.cursor = 'grab';
+            });
+            track.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - startX) * 2;
+                track.scrollLeft = scrollLeft - walk;
+            });
+
+            // Wheel to horizontal
+            track.addEventListener('wheel', (e) => {
+                if (e.deltaY !== 0) {
+                    e.preventDefault();
+                    track.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            // Sync dots
+            track.addEventListener('scroll', () => {
+                const cardWidth = 340 + 24; // width + gap
+                const idx = Math.round(track.scrollLeft / cardWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            });
+        }
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                const cardWidth = 340 + 24;
+                track.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</body>
+
+</html>
