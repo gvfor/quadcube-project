@@ -40,9 +40,13 @@
         }
 
         /* ===================== RESET ===================== */
-        *,
-        *::before,
-        *::after {
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -56,12 +60,18 @@
             font-family: var(--font-body);
             background: #E8B6FF;
             color: var(--text-dark);
-            overflow-x: hidden;
         }
 
-        img {
+        img,
+        svg {
             max-width: 100%;
+            height: auto;
             display: block;
+        }
+
+        img[src=""],
+        img:not([src]) {
+            display: none;
         }
 
         a {
@@ -235,41 +245,131 @@
         .nav-hamburger {
             display: none;
             flex-direction: column;
-            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
             cursor: pointer;
+            z-index: 1001;
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-hamburger span {
-            width: 24px;
+            width: 28px;
             height: 2px;
             background: var(--white);
-            border-radius: 2px;
-            transition: var(--transition);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .nav-hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+
+        .nav-hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
         }
 
         .mobile-menu {
-            display: none;
             position: fixed;
-            top: 64px;
+            top: 0;
             left: 0;
-            right: 0;
-            background: var(--purple-dark);
-            padding: 20px 24px;
+            width: 100%;
+            height: 100vh;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            display: flex;
             flex-direction: column;
-            gap: 16px;
-            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 40px;
+            box-sizing: border-box;
         }
 
         .mobile-menu.open {
-            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .mobile-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(138, 87, 162, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
         }
 
         .mobile-menu a {
-            font-family: var(--font-head);
-            font-size: 16px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
             color: var(--white);
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            padding: 10px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays */
+        .mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu.open a:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-menu.open a:nth-child(3) { transition-delay: 0.3s; }
+        .mobile-menu.open a:nth-child(4) { transition-delay: 0.4s; }
+        .mobile-menu.open a:nth-child(5) { transition-delay: 0.5s; }
+        .mobile-menu.open a:nth-child(6) { transition-delay: 0.6s; }
+
+        .mobile-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #D8BBFF;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .mobile-menu a:active {
+            transform: scale(0.95);
+            color: #D8BBFF;
+        }
+
+        .mobile-menu a:active::after {
+            width: 60%;
+        }
+
+        /* Body scroll lock */
+        body.menu-open {
+            overflow: hidden !important;
+            height: 100vh !important;
         }
 
         /* ===================== HERO ===================== */
@@ -343,6 +443,12 @@
             display: block;
             color: #F8E6FF;
             text-shadow: 3px 3px 0 rgba(215, 180, 255, 0.22);
+        }
+
+        .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important;
+            display: none !important;
         }
 
         .hero-actions {
@@ -656,11 +762,6 @@
         }
 
         /* Floating Images */
-        .become-floating {
-            position: absolute;
-            pointer-events: none;
-            z-index: 2;
-        }
 
         /* Heading */
         .become-heading {
@@ -1897,188 +1998,471 @@
             transition-delay: 0.3s;
         }
 
-        /* ===================== RESPONSIVE ===================== */
-        @media (max-width: 1024px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 60px 24px 40px;
-            }
+        /* ===== FLOATING ASSETS (YOU CAN BECOME) ===== */
+        .float-asset {
+            position: absolute !important;
+            pointer-events: none !important;
+            display: block !important;
+        }
+        .float-camera {
+            left: 9.5% !important;
+            top: 65% !important;
+            width: 8.5% !important;
+            transform: rotate(-10deg) !important;
+            z-index: 3 !important;
+        }
+        .float-laptop {
+            left: 42% !important;
+            top: 68% !important;
+            width: 9.5% !important;
+            transform: rotate(-15deg) !important;
+            z-index: 3 !important;
+        }
+        .float-lady {
+            left: 74.3% !important;
+            top: 52% !important;
+            width: 5.2% !important;
+            transform: translate(-50%, -50%) !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            z-index: 1 !important;
+        }
+        .float-clipboard {
+            left: 92% !important;
+            top: -2% !important;
+            width: 8.5% !important;
+            transform: rotate(15deg) !important;
+            z-index: 3 !important;
+        }
 
-            .hero-image-wrap {
-                justify-content: center;
+        /* ===================== RESPONSIVE OPTIMIZATIONS ===================== */
+        
+        /* Ultra-wide screens (1440px and up) */
+        @media (min-width: 1440px) {
+            .container, .hero-inner, .amme-inner, .ruling-inner, .includes-inner, .experts-inner, .works-inner, .quote-inner, .blog-inner, .contact-inner, .footer-inner {
+                max-width: 1400px;
             }
-
-            .hero-actions {
-                justify-content: center;
+            .hero-title {
+                font-size: clamp(76px, 6vw, 96px);
             }
-
-            .amme-inner {
-                grid-template-columns: 1fr;
+            .hero-oval {
+                width: 500px;
+                height: 750px;
             }
-
-            .ruling-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .experts-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-inner {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .social-row {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .include-card {
-                grid-template-columns: 1fr;
-                min-height: auto;
-            }
-
-            .include-img-wrap {
-                width: 100%;
-                height: 200px;
+            .hero-oval img {
+                width: 440px;
+                height: 610px;
             }
         }
 
+        /* Large screens (1280px - 1439px) */
+        @media (max-width: 1439px) {
+            .container { padding: 0 40px; }
+            .become-heading { font-size: clamp(64px, 7vw, 90px); }
+        }
+
+        /* Laptop / Tablet Landscape (1024px - 1279px) */
+        @media (max-width: 1279px) {
+            .hero-inner {
+                padding: 60px 40px 40px;
+                gap: 20px;
+            }
+            .hero-title {
+                font-size: clamp(56px, 6vw, 76px);
+                max-width: 600px;
+            }
+            .hero-oval {
+                width: 380px;
+                height: 560px;
+            }
+            .hero-oval img {
+                width: 330px;
+                height: 460px;
+            }
+            .amme-inner, .ruling-inner {
+                gap: 40px;
+            }
+            .become-heading {
+                font-size: clamp(52px, 6.5vw, 80px);
+            }
+            .become-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .contact-inner {
+                grid-template-columns: 280px 1fr 240px;
+                padding: 40px;
+                gap: 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+                gap: 40px;
+            }
+            .quote-hero-grid {
+                gap: 40px;
+            }
+            .quote-big {
+                font-size: clamp(48px, 5.5vw, 64px) !important;
+            }
+        }
+
+        /* Tablet Portrait (820px - 1023px) */
+        @media (max-width: 1023px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                padding: 80px 40px 40px;
+            }
+            .hero-content {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-title {
+                font-size: clamp(48px, 8vw, 64px);
+                text-align: center;
+                max-width: 100%;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-image-wrap {
+                transform: translateX(0);
+                margin-top: 40px;
+                justify-content: center;
+            }
+            .hero-oval {
+                width: clamp(300px, 60vw, 400px);
+                height: clamp(420px, 80vw, 560px);
+            }
+            
+            .amme-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .amme-image-wrap {
+                order: -1;
+            }
+            .amme-cta {
+                display: flex;
+                justify-content: center;
+            }
+            
+            .ruling-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 60px 40px;
+            }
+            .ruling-cta {
+                display: flex;
+                justify-content: center;
+            }
+            
+            .become-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .experts-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-logo-box {
+                padding: 40px;
+            }
+            .contact-links-box {
+                align-items: center;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+            
+            .social-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quote-hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .quote-big {
+                margin: 0 auto;
+                text-align: center;
+            }
+            .quote-right {
+                margin-top: 20px;
+            }
+            .quote-right-img {
+                max-width: 340px;
+            }
+        }
+
+        /* Mobile Standard (768px & below) */
         @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+            }
+            
+            * {
+                box-sizing: border-box !important;
+                overflow-wrap: break-word;
+            }
+            
+            img, svg {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            .container, section, .wrapper {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
             nav {
                 padding: 0 20px;
             }
-
-            .nav-links {
+            .nav-links, .nav-cta {
                 display: none;
             }
-
-            .nav-cta {
-                display: none;
-            }
-
             .nav-hamburger {
                 display: flex;
             }
 
             .hero-inner {
-                padding: 48px 20px 32px;
+                padding: 80px 20px 40px !important;
             }
-
-            .hero-title {
-                font-size: clamp(44px, 12vw, 72px);
+            .hero-title-desktop {
+                display: none !important;
             }
-
-            .amme-section,
-            .includes-section,
-            .experts-section,
-            .works-section,
-            .ruling-section,
-            .quote-section,
-            .blog-section,
-            .contact-section {
-                padding: 60px 20px;
+            .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important;
+                display: block !important;
+                font-size: clamp(26px, 8vw, 44px) !important;
+                line-height: 1 !important;
+                white-space: normal !important;
             }
-
-            .become-section {
-                padding: 60px 20px;
+            
+            .hero-btn, .course-btn {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                height: 60px !important;
+                justify-content: center !important;
             }
-
-            .become-heading {
-                white-space: normal;
-                font-size: clamp(40px, 10vw, 64px);
-            }
-
-            .become-grid {
-                grid-template-columns: 1fr 1fr;
-                max-width: 100%;
-            }
-
-            .quote-hero-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .quote-right {
-                display: none;
-            }
-
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-inner {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            footer {
-                padding: 40px 20px 24px;
-            }
-
-            .social-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .works-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .experts-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .testi-card {
-                flex: 0 0 240px;
+            
+            .hero-actions {
+                flex-direction: column !important;
+                gap: 16px !important;
+                width: 100% !important;
             }
 
             .hero-oval {
-                width: 280px;
-                height: 380px;
+                width: clamp(240px, 80vw, 300px) !important;
+                height: clamp(320px, 100vw, 420px) !important;
             }
 
-            /* Mobile Fixes */
-            .become-section img[src*="Subtract"] {
-                max-width: 100%;
-                height: auto;
+            .amme-img {
+                height: clamp(260px, 60vw, 340px) !important;
             }
-
-            .become-section img[src*="camera"],
-            .become-section img[src*="laptop"],
-            .become-section img[src*="clipboard"],
-            .become-section img[src*="ladyinsidethetext"] {
-                display: none;
-            }
-
-            .amme-title,
-            .experts-title,
-            .ruling-title,
-            .blog-title {
-                font-size: 36px !important;
+            .amme-title {
+                font-size: clamp(28px, 7vw, 36px) !important;
                 line-height: 1.2 !important;
             }
-        }
 
-        @media (max-width: 480px) {
+            .become-section {
+                padding: 60px 20px !important;
+            }
+            .become-heading {
+                font-size: clamp(24px, 8vw, 48px) !important;
+                white-space: normal !important;
+            }
             .become-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr !important;
+                margin-top: 30px !important;
             }
-
             .role-card.apply {
-                grid-column: span 1;
+                grid-column: span 1 !important;
             }
+            
+            /* Floating Assets Mobile - Inherits proportional percentages */
+            
+            .ruling-inner {
+                padding: 40px 20px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 20px !important;
+            }
+            .ruling-content { display: contents !important; }
+            .ruling-title { order: 1 !important; font-size: clamp(28px, 7vw, 36px) !important; margin-bottom: 10px !important;}
+            .ruling-body { order: 2 !important; }
+            .ruling-image-wrap { order: 3 !important; width: 100% !important; margin: 20px 0 !important; }
+            .ruling-cta { order: 4 !important; width: 100% !important; }
+            
+            .ruling-img {
+                width: 100% !important;
+                aspect-ratio: 4/3 !important;
+                border-radius: 16px !important;
+                box-shadow: 0 0 0 4px #5F3D71, 0 0 0 6px #7B4FBE, 0 12px 24px rgba(95, 61, 113, 0.3) !important;
+            }
+            .ruling-image-wrap > div:not(.ruling-img) { display: none !important; }
 
+            .includes-title {
+                font-size: clamp(24px, 8vw, 32px) !important;
+                white-space: normal !important;
+            }
+            .include-card {
+                grid-template-columns: 1fr !important;
+            }
+            .include-img-wrap {
+                width: 100% !important;
+                height: 200px !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+            }
+            .include-card.teal-card { border-radius: 16px 16px 0 0 !important; }
+            .include-card.purple-card { border-radius: 0 0 16px 16px !important; }
+            
+            .experts-title, .blog-title, .works-title {
+                font-size: clamp(28px, 8vw, 36px) !important;
+                text-align: center !important;
+            }
+            
+            .expert-card {
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .blog-card-img {
+                height: 220px !important;
+            }
+            
             .works-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr !important;
+            }
+            
+            .contact-inner {
+                padding: 24px !important;
+                border-radius: 24px !important;
+            }
+            
+            .social-row {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 16px !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+                text-align: center !important;
+            }
+            .footer-col-title {
+                margin-bottom: 16px !important;
+            }
+            .footer-bottom {
+                flex-direction: column !important;
+                gap: 16px !important;
+                text-align: center !important;
             }
 
-            .social-row {
-                grid-template-columns: repeat(2, 1fr);
+            .video-section {
+                height: auto !important;
+                aspect-ratio: 16/9 !important;
+            }
+            .video-label {
+                font-size: clamp(18px, 5vw, 24px) !important;
+            }
+            .video-play {
+                width: 48px !important;
+                height: 48px !important;
             }
         }
+
+        /* Large Mobile (414px) */
+        @media (max-width: 414px) {
+            .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important; font-size: 38px !important; }
+            .become-heading { font-size: 36px !important; }
+            .quote-big { font-size: 28px !important; }
+        }
+
+        /* Medium Mobile (390px / 375px) */
+        @media (max-width: 390px) {
+            .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important; font-size: 34px !important; }
+            .become-heading { font-size: 32px !important; }
+            .quote-big { font-size: 26px !important; }
+            .include-name { font-size: 24px !important; }
+        }
+
+        /* Small Mobile (360px) */
+        @media (max-width: 360px) {
+            .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important; font-size: 32px !important; }
+            .become-heading { font-size: 30px !important; }
+            .ruling-title, .amme-title, .experts-title, .blog-title { font-size: 26px !important; }
+        }
+
+        /* Extra Small Mobile (320px) */
+        @media (max-width: 320px) {
+            .hero-title-mobile {
+                word-break: break-word !important;
+                hyphens: auto !important; font-size: 28px !important; }
+            .become-heading { font-size: 26px !important; }
+            .ruling-title, .amme-title, .experts-title, .blog-title { font-size: 24px !important; }
+            .hero-oval { width: 180px !important; height: 260px !important; max-width: 100%; }
+            .nav-logo img { max-width: 100px !important; }
+            .social-row { grid-template-columns: 1fr !important; }
+        }
+
+        /* Premium Menu Polish */
+        .mobile-menu {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(24px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        }
+        .mobile-menu.open a {
+            transform: translateY(0) scale(1) !important;
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+        }
+        .mobile-menu a {
+            transform: translateY(40px) scale(0.95) !important;
+            opacity: 0 !important;
+            filter: blur(4px) !important;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease, filter 0.6s ease !important;
+        }
+        .nav-hamburger span {
+            background: #FFFFFF !important;
+        }
+        .fade-up {
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
     </style>
 </head>
 
@@ -2087,7 +2471,7 @@
     <!-- ===== NAVBAR ===== -->
     <nav id="navbar">
         <a href="#" class="nav-logo">
-            <img src="images/logo.png?v=2" alt="CMS Logo" style="height:44px;width:auto;object-fit:contain;" />
+            <img src="./images/logo.png?v=2" alt="CMS Logo" style="height:44px;width:auto;object-fit:contain;" />
         </a>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
@@ -2142,7 +2526,8 @@
         </svg>
         <div class="hero-inner">
             <div class="hero-content fade-up">
-                <h1 class="hero-title">CMS: THE<br />FUTURE OF<br />CREATIVE<br />EDUCATION.</h1>
+                <h1 class="hero-title hero-title-desktop">CMS: THE<br />FUTURE OF<br />CREATIVE<br />EDUCATION.</h1>
+                <h1 class="hero-title hero-title-mobile">CMS:<br />THE FUTURE<br />OF CREATIVE<br />EDUCATION.</h1>
                 <div class="hero-actions">
                     <a href="#contact" class="hero-btn">
                         <span class="hero-btn-bg"></span>
@@ -2163,7 +2548,7 @@
             </div>
             <div class="hero-image-wrap fade-up fade-up-delay-2">
                 <div class="hero-oval">
-                    <img src="images/hero1.png" alt="Hero"
+                    <img src="./images/hero1.png" alt="Hero"
                         style="width:100%;height:100%;object-fit:cover;object-position:center center;" />
                 </div>
             </div>
@@ -2177,7 +2562,7 @@
         <div class="amme-inner">
             <div class="amme-image-wrap fade-up">
                 <div class="amme-img">
-                    <img src="images/group1.jpg" alt="AMME Students"
+                    <img src="./images/group1.jpg" alt="AMME Students"
                         style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:28px;border:none;" />
                 </div>
                 <div style="position:absolute; bottom:-20px; left:-20px; width:100px; height:100px; z-index:10;">
@@ -2214,29 +2599,16 @@
 
     <!-- ===== YOU CAN BECOME ===== -->
     <section class="become-section" id="courses">
-        <!-- Floating Images -->
-        <img src="images/clipboard.png"
-            style="position:absolute; top:8%; right:12%; width:6vw; min-width:60px; max-width:80px; transform:rotate(18deg); z-index:3; pointer-events:none;" />
-
-        <img src="images/camera.png"
-            style="position:absolute; top:20%; left:15%; width:12vw; min-width:120px; max-width:200px; transform:rotate(-12deg); z-index:3; pointer-events:none;" />
-
-        <img src="images/laptop.png"
-            style="position:absolute; top:18%; left:41%; width:9vw; min-width:90px; max-width:110px; transform:rotate(-16deg); z-index:3; pointer-events:none;" />
-
-        <!-- Heading -->
-        <img src="images/Subtract.svg" alt="You can become" style="width:100%; max-width:1100px; height:auto; display:block; 
-                    margin:0 auto; position:relative; z-index:1;" />
-
-        <img src="images/ladyinsidethetext.png" style="position:absolute; 
-                    top:20%; 
-                    left:68%; 
-                    width:70px; 
-                    height:70px;
-                    border-radius:50%; 
-                    object-fit:cover;
-                    z-index:4; 
-                    pointer-events:none;" />
+        <div class="become-heading-wrap" style="position:relative; width:100%; max-width:1100px; margin:0 auto; display:flex; justify-content:center;">
+            <!-- Floating Images -->
+            <img src="./images/clipboard.png" class="float-asset float-clipboard" />
+            <img src="./images/camera.png" class="float-asset float-camera" />
+            <img src="./images/laptop.png" class="float-asset float-laptop" />
+            <img src="./images/ladyinsidethetext.png" class="float-asset float-lady" />
+            
+            <!-- Heading (z-index 2 so lady at z-index 1 is behind the hole) -->
+            <img src="./images/Subtract.svg" alt="You can become" style="width:100%; height:auto; display:block; position:relative; z-index:2;" />
+        </div>
 
         <div class="become-grid fade-up fade-up-delay-1" style="position:relative; z-index:10; margin-top:80px;">
             <div class="role-card" style="background:#5F3D71;color:#ffffff;">Marketing<br />Manager</div>
@@ -2269,13 +2641,13 @@
             </div>
             <div class="ruling-image-wrap fade-up fade-up-delay-1">
                 <div class="ruling-img">
-                    <img src="images/building1.png" alt="CMS Building"
+                    <img src="./images/building1.png" alt="CMS Building"
                         style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; filter:grayscale(100%)" />
                 </div>
                 <div
                     style="position:absolute; top:-28px; left:-28px; z-index:20; display:flex; align-items:center; gap:6px;">
                     <!-- Teal starburst using uploaded Vector.png -->
-                    <img src="images/Vector.png" style="width:36px; height:36px; object-fit:contain;" />
+                    <img src="./images/Vector.png" style="width:36px; height:36px; object-fit:contain;" />
                     <!-- Purple oval blob using uploaded Vector__1_.png as background -->
                     <div
                         style="position:relative; background-image: url('images/Vector__1_.png'); background-size: cover; background-position: center; width: 90px; height: 70px; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg);">
@@ -2297,7 +2669,7 @@
                 <!-- Content Creation -->
                 <div class="include-card teal-card fade-up">
                     <div class="include-img-wrap">
-                        <img src="images/amme1.png" alt="Content Creation" />
+                        <img src="./images/amme1.png" alt="Content Creation" />
                         <div class="include-tags"
                             style="position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
                             <span
@@ -2319,7 +2691,7 @@
                 <!-- Art Direction -->
                 <div class="include-card yellow-card fade-up">
                     <div class="include-img-wrap">
-                        <img src="images/amme2.png" alt="Art Direction" />
+                        <img src="./images/amme2.png" alt="Art Direction" />
                         <div class="include-tags"
                             style="position:absolute; top:10px; left:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
                             <div style="display:flex; gap:4px;">
@@ -2344,7 +2716,7 @@
                 <!-- Digital Marketing -->
                 <div class="include-card purple-card fade-up">
                     <div class="include-img-wrap">
-                        <img src="images/amme3.png" alt="Digital Marketing" />
+                        <img src="./images/amme3.png" alt="Digital Marketing" />
                         <div class="include-tags"
                             style="position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
                             <span
@@ -2374,7 +2746,7 @@
                 <!-- Expert 1 -->
                 <div class="expert-card fade-up" style="background:#FFF7D7;">
                     <div class="expert-photo">
-                        <img src="images/jinu.png" alt="Jinu Ben" />
+                        <img src="./images/jinu.png" alt="Jinu Ben" />
                     </div>
                     <div class="expert-info">
                         <div class="expert-name">JINU BEN</div>
@@ -2385,14 +2757,14 @@
                             social media marketing.</p>
                         <div class="expert-logos">
                             <span class="expert-at">Formerly at</span>
-                            <img src="images/meta.png" alt="Meta" />
+                            <img src="./images/meta.png" alt="Meta" />
                         </div>
                     </div>
                 </div>
                 <!-- Expert 2 -->
                 <div class="expert-card fade-up fade-up-delay-1" style="background:#F8E6FF;">
                     <div class="expert-photo">
-                        <img src="images/swamy.png" alt="Brand Swamy" />
+                        <img src="./images/swamy.png" alt="Brand Swamy" />
                     </div>
                     <div class="expert-info">
                         <div class="expert-name">BRAND SWAMY</div>
@@ -2403,16 +2775,16 @@
                             and integrated marketing.</p>
                         <div class="expert-logos">
                             <span class="expert-at">Formerly at</span>
-                            <img src="images/samsung.png" alt="Samsung" />
-                            <img src="images/gpay.png" alt="Gpay" />
-                            <img src="images/paytm.png" alt="Paytm" />
+                            <img src="./images/samsung.png" alt="Samsung" />
+                            <img src="./images/gpay.png" alt="Gpay" />
+                            <img src="./images/paytm.png" alt="Paytm" />
                         </div>
                     </div>
                 </div>
                 <!-- Expert 3 -->
                 <div class="expert-card fade-up fade-up-delay-1" style="background:#F2FFFF;">
                     <div class="expert-photo">
-                        <img src="images/nidasha.png" alt="Nidasha Aslam" />
+                        <img src="./images/nidasha.png" alt="Nidasha Aslam" />
                     </div>
                     <div class="expert-info">
                         <div class="expert-name">NIDASHA ASLAM</div>
@@ -2423,7 +2795,7 @@
                             strategy, digital marketing, and storytelling, drawing from her rich industry experience.
                         </p>
                         <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px;">
-                            <img src="images/iim.png"
+                            <img src="./images/iim.png"
                                 style="height:40px !important; width:auto !important; object-fit:contain !important;"
                                 alt="IIM" />
                             <span style="font-size: 11px; font-weight: 700; color: #4A4A6A;">Certified Women
@@ -2434,7 +2806,7 @@
                 <!-- Expert 4 -->
                 <div class="expert-card fade-up fade-up-delay-2" style="background:#FFFFFF;">
                     <div class="expert-photo">
-                        <img src="images/hudaif.png" alt="Hudaif KV" />
+                        <img src="./images/hudaif.png" alt="Hudaif KV" />
                     </div>
                     <div class="expert-info">
                         <div class="expert-name">HUDAIF KV</div>
@@ -2446,9 +2818,9 @@
                             hands-on, agency-based approach.</p>
                         <div class="expert-logos">
                             <span class="expert-at">Formerly at</span>
-                            <img src="images/snipex.png" alt="Snipex" />
-                            <img src="images/abc.png" alt="ABC" />
-                            <img src="images/vismaya.png" alt="Vismaya" />
+                            <img src="./images/snipex.png" alt="Snipex" />
+                            <img src="./images/abc.png" alt="ABC" />
+                            <img src="./images/vismaya.png" alt="Vismaya" />
                         </div>
                     </div>
                 </div>
@@ -2458,7 +2830,7 @@
 
     <!-- ===== VIDEO BANNER ===== -->
     <section class="video-section" id="video">
-        <img src="images/building2.png" alt="CMS Building"
+        <img src="./images/building2.png" alt="CMS Building"
             style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center 60% !important; display:block;" />
         <div style="position:absolute; inset:0; background:rgba(0,0,0,0.35); z-index:1;"></div>
 
@@ -2556,27 +2928,27 @@
                 style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto;">
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work1.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work1.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work2.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work2.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work3.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work3.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work4.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work4.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work5.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work5.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
                 <div
                     style="border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer;transition:transform 0.3s ease;">
-                    <img src="images/work6.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <img src="./images/work6.png" style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
             </div>
         </div>
@@ -2594,7 +2966,7 @@
                     <div class="quote-shape-yellow"></div>
                     <div class="quote-shape-purple"></div>
                     <div class="quote-right-img" style="background:#222;">
-                        <img src="images/group.png" alt="CMS Team"
+                        <img src="./images/group.png" alt="CMS Team"
                             style="width:100%;height:100%;object-fit:cover;display:block;" />
                     </div>
                 </div>
@@ -2612,7 +2984,7 @@
                             style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
                             <div class="testi-avatar"
                                 style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
-                                <img src="images/Avathar.png" alt="Avatar"
+                                <img src="./images/Avathar.png" alt="Avatar"
                                     style="width:100%; height:100%; object-fit:cover; display:block;" />
                             </div>
                             <div class="testi-author-info">
@@ -2635,7 +3007,7 @@
                             style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
                             <div class="testi-avatar"
                                 style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
-                                <img src="images/Avathar.png" alt="Avatar"
+                                <img src="./images/Avathar.png" alt="Avatar"
                                     style="width:100%; height:100%; object-fit:cover; display:block;" />
                             </div>
                             <div class="testi-author-info">
@@ -2658,7 +3030,7 @@
                             style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
                             <div class="testi-avatar"
                                 style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
-                                <img src="images/Avathar.png" alt="Avatar"
+                                <img src="./images/Avathar.png" alt="Avatar"
                                     style="width:100%; height:100%; object-fit:cover; display:block;" />
                             </div>
                             <div class="testi-author-info">
@@ -2681,7 +3053,7 @@
                             style="display:flex; align-items:center; gap:14px; padding-top:20px; border-top:1px solid #F0F0F0; margin-top:auto;">
                             <div class="testi-avatar"
                                 style="width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid #FFF; box-shadow:0 4px 10px rgba(0,0,0,0.1); flex-shrink:0;">
-                                <img src="images/Avathar.png" alt="Avatar"
+                                <img src="./images/Avathar.png" alt="Avatar"
                                     style="width:100%; height:100%; object-fit:cover; display:block;" />
                             </div>
                             <div class="testi-author-info">
@@ -2710,7 +3082,7 @@
             <div class="blog-grid">
                 <div class="blog-card fade-up">
                     <div class="blog-card-img">
-                        <img src="images/cms1.png" alt="Blog Post">
+                        <img src="./images/cms1.png" alt="Blog Post">
                     </div>
                     <div class="blog-card-body">
                         <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
@@ -2720,7 +3092,7 @@
                 </div>
                 <div class="blog-card fade-up fade-up-delay-1">
                     <div class="blog-card-img">
-                        <img src="images/cms2.png" alt="Blog Post">
+                        <img src="./images/cms2.png" alt="Blog Post">
                     </div>
                     <div class="blog-card-body">
                         <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
@@ -2730,7 +3102,7 @@
                 </div>
                 <div class="blog-card fade-up fade-up-delay-2">
                     <div class="blog-card-img">
-                        <img src="images/cms3.png" alt="Blog Post">
+                        <img src="./images/cms3.png" alt="Blog Post">
                     </div>
                     <div class="blog-card-body">
                         <div class="blog-card-title">Great ideas are nothing without execution — that’s where we come in
@@ -2746,7 +3118,7 @@
     <section class="contact-section" id="contact">
         <div class="contact-inner fade-up">
             <div class="contact-logo-box">
-                <img src="images/logo2.png" alt="CMS Logo" class="contact-logo-img">
+                <img src="./images/logo2.png" alt="CMS Logo" class="contact-logo-img">
             </div>
             <div class="contact-form-box">
                 <input class="contact-input" type="text" placeholder="Enter your name" />
@@ -2849,11 +3221,29 @@
         // Hamburger
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
+        const body = document.body;
+
         hamburger.addEventListener('click', () => {
-            mobileMenu.classList.toggle('open');
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('active');
+            body.classList.toggle('menu-open');
         });
+
         mobileMenu.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+            a.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
         });
 
         // Scroll reveal
